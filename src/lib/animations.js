@@ -96,8 +96,8 @@ export function initScrollAnimations(root) {
 
         // Panels that grow into place
         gsap.utils.toArray('[data-scale]').forEach((el) => {
-          gsap.fromTo(el, { scale: desktop ? 0.92 : 0.96, borderRadius: 40 }, {
-            scale: 1, borderRadius: 16, ease: 'none',
+          gsap.fromTo(el, { scale: desktop ? 0.92 : 0.96, clipPath: 'inset(0px round 40px)' }, {
+            scale: 1, clipPath: 'inset(0px round 16px)', ease: 'none',
             scrollTrigger: { trigger: el, start: 'top 95%', end: 'top 55%', scrub: 0.6 },
           })
         })
