@@ -315,7 +315,7 @@ button.ins__line:hover { background: var(--bg-soft); }
 .careers h2 { color: #fff; font-size: clamp(1.6rem, 2.6vw, 2.15rem); }
 .careers p { font-size: .94rem; margin-bottom: 24px; }
 .careers__img { position: relative; overflow: hidden; background: #e9eef6; }
-.careers__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.careers__img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 28%; }
 
 /* Footer */
 .footer { position: relative; background: linear-gradient(#fff 0, #fff 64px, var(--navy-700) 64px); color: rgba(255, 255, 255, .72); font-size: .88rem; }

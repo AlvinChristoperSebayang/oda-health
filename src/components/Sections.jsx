@@ -265,7 +265,7 @@ export function Careers() {
             <p data-fade>Join the clinicians, nurses and support staff who have cared for Brooklyn families for over forty years.</p>
             <a className="btn btn--white btn--sm" href={links.careers} data-fade>See open positions <Icon name="arrow" size={15} /></a>
           </div>
-          <div className="careers__img" data-parallax><img src="/images/careers.jpg" alt="ODA clinical team" /></div>
+          <div className="careers__img" data-parallax><img src="/images/careers-team.jpg" alt="Two ODA clinicians reviewing a chart on a tablet" loading="lazy" /></div>
         </div>
       </div>
     </section>
