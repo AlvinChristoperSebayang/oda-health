@@ -2,7 +2,7 @@ import {
   Stethoscope, HeartPulse, Clock, Flower2, Eye, Activity, Brain, Calendar, User, MapPin, Lock, Users,
   Smile, House, FileText, Pill, ClipboardList, MessageSquare, Award, BadgeCheck, ChartColumn, ShieldCheck,
   Phone, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, ChevronDown, Search, Menu, X, Check, Map,
-  Globe, Navigation, Building2,
+  Globe, Navigation, Building2, Moon, Sun, Bone, Baby, Mountain, LayoutGrid, Timer,
 } from 'lucide-react'
 
 // Custom tooth glyph (lucide has none that reads well at small sizes)
@@ -19,6 +19,7 @@ const map = {
   chart: ChartColumn, shield: ShieldCheck, phone: Phone, arrow: ArrowRight, arrowUp: ArrowUpRight,
   left: ChevronLeft, right: ChevronRight, down: ChevronDown, search: Search, menu: Menu, close: X, check: Check,
   map: Map, globe: Globe, nav: Navigation, building: Building2, tooth: Tooth,
+  moon: Moon, sun: Sun, bone: Bone, baby: Baby, mountain: Mountain, grid: LayoutGrid, timer: Timer,
 }
 
 export default function Icon({ name, size = 20, stroke = 1.75, className }) {

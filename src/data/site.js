@@ -164,29 +164,29 @@ const h = (sun, weekday, fri, sat = null) => [sun, weekday, weekday, weekday, we
 
 // Service categories used by the care finder filter.
 export const serviceFilters = [
-  { id: 'primary', label: 'Primary care' },
-  { id: 'pediatrics', label: 'Pediatrics' },
-  { id: 'urgent', label: 'Urgent care' },
-  { id: 'specialty', label: 'Specialty care' },
-  { id: 'womens', label: 'Women’s health / OB-GYN' },
-  { id: 'dental', label: 'Dental' },
-  { id: 'vision', label: 'Vision & eye care' },
-  { id: 'rehab', label: 'Rehabilitation & therapy' },
-  { id: 'behavioral', label: 'Social work' },
-  { id: 'xray', label: 'X-ray' },
+  { id: 'primary', label: 'Primary care', icon: 'stethoscope' },
+  { id: 'pediatrics', label: 'Pediatrics', icon: 'baby' },
+  { id: 'urgent', label: 'Urgent care', icon: 'timer' },
+  { id: 'specialty', label: 'Specialty care', icon: 'heartPulse' },
+  { id: 'womens', label: 'Women’s health / OB-GYN', icon: 'flower' },
+  { id: 'dental', label: 'Dental', icon: 'tooth' },
+  { id: 'vision', label: 'Vision & eye care', icon: 'eye' },
+  { id: 'rehab', label: 'Rehabilitation & therapy', icon: 'activity' },
+  { id: 'behavioral', label: 'Social work', icon: 'users' },
+  { id: 'xray', label: 'X-ray', icon: 'bone' },
 ]
 
 export const areaFilters = [
-  { id: 'williamsburg', label: 'Williamsburg & Bed-Stuy' },
-  { id: 'crown-heights', label: 'Crown Heights' },
-  { id: 'catskills', label: 'Catskills (July & August)' },
+  { id: 'williamsburg', label: 'Williamsburg & Bed-Stuy', icon: 'building' },
+  { id: 'crown-heights', label: 'Crown Heights', icon: 'pin' },
+  { id: 'catskills', label: 'Catskills', hint: 'July & August only', icon: 'mountain' },
 ]
 
 export const timeFilters = [
-  { id: 'now', label: 'Open now' },
-  { id: 'evening', label: 'Open after 7 PM' },
-  { id: 'sunday', label: 'Open on Sundays' },
-  { id: 'midnight', label: 'Open until midnight' },
+  { id: 'now', label: 'Open now', icon: 'clock' },
+  { id: 'evening', label: 'Open after 7 PM', icon: 'moon' },
+  { id: 'sunday', label: 'Open on Sundays', icon: 'sun' },
+  { id: 'midnight', label: 'Open until midnight', icon: 'timer' },
 ]
 
 export const locations = [

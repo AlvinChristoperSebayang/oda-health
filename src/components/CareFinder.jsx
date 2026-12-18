@@ -3,6 +3,7 @@ import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import { locations, serviceFilters, areaFilters, timeFilters, links, org } from '../data/site'
 import Icon from './Icon'
+import Select from './Select'
 
 const TZ = 'America/New_York'
 const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
@@ -110,6 +111,14 @@ export default function CareFinder() {
 
   const filtered = !!(service || area || time)
 
+  // How many sites each option would return, given the other two filters.
+  const count = (f) => locations.filter((l) =>
+    (!f.service || l.cats.includes(f.service)) && (!f.area || l.area === f.area) && matchesTime(l, f.time, now)).length
+  const withCounts = (list, key) => list.map((o) => {
+    const c = count({ service, area, time, [key]: o.id })
+    return { value: o.id, label: o.label, icon: o.icon, hint: o.hint, count: c, disabled: c === 0 }
+  })
+
   // Create the map once.
   useEffect(() => {
     const m = L.map(mapEl.current, { scrollWheelZoom: false, zoomControl: false, attributionControl: true })
@@ -196,30 +205,12 @@ export default function CareFinder() {
             <p data-fade>Filter our {locations.length} sites by service, area or opening hours, then get directions in one tap.</p>
           </div>
           <div className="finder__form" data-fade>
-            <label className="field">
-              <span>Service</span>
-              <select value={service} onChange={(e) => { setService(e.target.value); setActive(null) }}>
-                <option value="">All services</option>
-                {serviceFilters.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
-              </select>
-              <Icon name="down" size={16} />
-            </label>
-            <label className="field">
-              <span>Area</span>
-              <select value={area} onChange={(e) => { setArea(e.target.value); setActive(null) }}>
-                <option value="">All areas</option>
-                {areaFilters.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
-              </select>
-              <Icon name="down" size={16} />
-            </label>
-            <label className="field">
-              <span>When</span>
-              <select value={time} onChange={(e) => { setTime(e.target.value); setActive(null) }}>
-                <option value="">Any time</option>
-                {timeFilters.map((s) => <option key={s.id} value={s.id}>{s.label}</option>)}
-              </select>
-              <Icon name="down" size={16} />
-            </label>
+            <Select label="Service" placeholder="All services" value={service}
+              onChange={(v) => { setService(v); setActive(null) }} options={withCounts(serviceFilters, 'service')} />
+            <Select label="Area" placeholder="All areas" placeholderIcon="map" value={area}
+              onChange={(v) => { setArea(v); setActive(null) }} options={withCounts(areaFilters, 'area')} />
+            <Select label="When" placeholder="Any time" placeholderIcon="calendar" value={time}
+              onChange={(v) => { setTime(v); setActive(null) }} options={withCounts(timeFilters, 'time')} />
             <button type="button" className="btn btn--primary finder__btn" onClick={locate} disabled={geo === 'loading'}>
               <Icon name="nav" size={16} /> {geo === 'loading' ? 'Locating…' : origin ? 'Update location' : 'Near me'}
             </button>
