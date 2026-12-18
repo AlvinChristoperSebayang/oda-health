@@ -1,40 +1,27 @@
-const paths = {
-  phone: 'M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z',
-  pin: 'M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z M12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z',
-  clock: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z M12 6v6l4 2',
-  arrow: 'M5 12h14 M13 6l6 6-6 6',
-  user: 'M20 21a8 8 0 0 0-16 0 M12 13a5 5 0 1 0 0-10 5 5 0 0 0 0 10z',
-  heart: 'M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z M7 12h2.5l1.5-3 2 5 1.5-2H17',
-  stethoscope: 'M5 3v5a5 5 0 0 0 10 0V3 M10 13v2a5 5 0 0 0 10 0v-2 M20 13a2 2 0 1 0 0-4 2 2 0 0 0 0 4z M4 3h2 M14 3h2',
-  hand: 'M18 11V6a2 2 0 0 0-4 0v5 M14 10V4a2 2 0 0 0-4 0v6 M10 10.5V6a2 2 0 0 0-4 0v8 M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.9-6-2.4l-3.6-3.6a2 2 0 0 1 2.8-2.8L7 15',
-  eye: 'M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z',
-  tooth: 'M12 5.5C10.5 4 8.5 3 6.5 3.5 3.8 4.2 3 7 3.5 9.5c.5 2.5 1.5 4 2 6.5.4 2.2.8 5 2.5 5s1.8-2.5 2.2-4c.3-1.2.9-2 1.8-2s1.5.8 1.8 2c.4 1.5.5 4 2.2 4s2.1-2.8 2.5-5c.5-2.5 1.5-4 2-6.5.5-2.5-.3-5.3-3-6-2-.5-4 .5-5.5 2z',
-  mind: 'M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 4.44-3.54z M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-4.44-3.54z',
-  check: 'M20 6 9 17l-5-5',
-  shield: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z M9 12l2 2 4-4',
-  menu: 'M3 6h18 M3 12h18 M3 18h18',
-  close: 'M18 6 6 18 M6 6l12 12',
-  chevron: 'M6 9l6 6 6-6',
-  globe: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z M2 12h20 M12 2a15 15 0 0 1 0 20 M12 2a15 15 0 0 0 0 20',
+import {
+  Stethoscope, HeartPulse, Clock, Flower2, Eye, Activity, Brain, Calendar, User, MapPin, Lock, Users,
+  Smile, House, FileText, Pill, ClipboardList, MessageSquare, Award, BadgeCheck, ChartColumn, ShieldCheck,
+  Phone, ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, ChevronDown, Search, Menu, X, Check, Map,
+  Globe, Navigation, Building2,
+} from 'lucide-react'
+
+// Custom tooth glyph (lucide has none that reads well at small sizes)
+const Tooth = ({ size = 20, strokeWidth = 1.75, ...p }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={strokeWidth} strokeLinecap="round" strokeLinejoin="round" {...p}>
+    <path d="M12 5.5C10.5 4 8.5 3 6.5 3.5 3.8 4.2 3 7 3.5 9.5c.5 2.5 1.5 4 2 6.5.4 2.2.8 5 2.5 5s1.8-2.5 2.2-4c.3-1.2.9-2 1.8-2s1.5.8 1.8 2c.4 1.5.5 4 2.2 4s2.1-2.8 2.5-5c.5-2.5 1.5-4 2-6.5.5-2.5-.3-5.3-3-6-2-.5-4 .5-5.5 2z" />
+  </svg>
+)
+
+const map = {
+  stethoscope: Stethoscope, heartPulse: HeartPulse, clock: Clock, flower: Flower2, eye: Eye, activity: Activity,
+  brain: Brain, calendar: Calendar, user: User, pin: MapPin, lock: Lock, users: Users, smile: Smile, home: House,
+  file: FileText, pill: Pill, clipboard: ClipboardList, message: MessageSquare, award: Award, badge: BadgeCheck,
+  chart: ChartColumn, shield: ShieldCheck, phone: Phone, arrow: ArrowRight, arrowUp: ArrowUpRight,
+  left: ChevronLeft, right: ChevronRight, down: ChevronDown, search: Search, menu: Menu, close: X, check: Check,
+  map: Map, globe: Globe, nav: Navigation, building: Building2, tooth: Tooth,
 }
 
-export default function Icon({ name, size = 20, stroke = 1.75, className = '' }) {
-  return (
-    <svg
-      className={className}
-      width={size}
-      height={size}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={stroke}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      {paths[name].split(' M').map((d, i) => (
-        <path key={i} d={i === 0 ? d : `M${d}`} />
-      ))}
-    </svg>
-  )
+export default function Icon({ name, size = 20, stroke = 1.75, className }) {
+  const C = map[name]
+  return <C size={size} strokeWidth={stroke} className={className} aria-hidden="true" />
 }

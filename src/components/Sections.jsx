@@ -1,123 +1,66 @@
-import { useMemo, useState } from 'react'
+import { useState } from 'react'
 import {
-  org, stats, about, pillars, serviceGroups, recognitions, locations, insurance,
+  org, links, intro, stats, openLate, services, steps, providerSearch, medicalHome, locations,
+  portalFeatures, insuranceRows, quality,
 } from '../data/site'
 import Icon from './Icon'
 
-export function Hero() {
-  return (
-    <section className="hero" id="top">
-      <div className="hero__bg" aria-hidden="true" />
-      <div className="container hero__grid">
-        <div className="hero__copy reveal">
-          <p className="eyebrow eyebrow--light">Community health · Williamsburg, Brooklyn</p>
-          <h1>
-            Treating your family <em>like ours</em> for over 40&nbsp;years.
-          </h1>
-          <p className="hero__lead">
-            Primary, specialty, urgent, dental, vision and behavioral health care — all under one
-            trusted network, open 365 days a year and available to everyone, regardless of ability to pay.
-          </p>
-          <div className="hero__actions">
-            <a className="btn btn--accent btn--lg" href={org.portalUrl} target="_blank" rel="noreferrer">
-              Book via Patient Portal <Icon name="arrow" size={18} />
-            </a>
-            <a className="btn btn--outline-light btn--lg" href={org.phoneHref}>
-              <Icon name="phone" size={18} /> {org.phone}
-            </a>
-          </div>
-          <ul className="hero__ticks">
-            <li><Icon name="check" size={16} /> NCQA Level 3 PCMH</li>
-            <li><Icon name="check" size={16} /> Federally Qualified Health Center</li>
-            <li><Icon name="check" size={16} /> Most insurance accepted</li>
-          </ul>
-        </div>
+const ext = { target: '_blank', rel: 'noreferrer' }
 
-        <div className="hero__visual reveal">
-          <div className="hero__photo">
-            <img src="/images/img4.jpg" alt="ODA pediatrician holding a smiling toddler" />
-          </div>
-          <div className="hero__card">
-            <span className="pulse" aria-hidden="true" />
-            <div>
-              <strong>Need care tonight?</strong>
-              <span>ODA Wallabout is open until midnight, every day.</span>
+function Head({ title, text, children, light }) {
+  return (
+    <div className={`shead ${light ? 'shead--light' : ''}`}>
+      <div>
+        <h2 data-split>{title}</h2>
+        {text && <p data-fade>{text}</p>}
+      </div>
+      {children && <div className="shead__actions" data-fade>{children}</div>}
+    </div>
+  )
+}
+
+export function Intro() {
+  return (
+    <section className="section intro">
+      <div className="container intro__grid">
+        <div>
+          <h2 data-split>{intro.title}</h2>
+          <p data-fade>{intro.text}</p>
+          <a className="link" href={links.about} data-fade>Learn more <Icon name="arrow" size={16} /></a>
+        </div>
+        <div className="stats" data-stagger>
+          {stats.map((s) => (
+            <div key={s.label} className="stats__item">
+              <strong><span data-count={s.value}>{s.value}</span>{s.suffix}</strong>
+              <span>{s.label}</span>
             </div>
-          </div>
+          ))}
         </div>
       </div>
     </section>
   )
 }
 
-export function Stats() {
+export function OpenLate() {
   return (
-    <section className="stats" aria-label="ODA at a glance">
-      <div className="container stats__grid">
-        {stats.map((s) => (
-          <div key={s.label} className="stat reveal">
-            <strong>{s.value}</strong>
-            <span>{s.label}</span>
+    <section className="section section--tight openlate" id="open-late">
+      <div className="container openlate__grid">
+        <div className="openlate__media" data-reveal-img>
+          <div className="imgwrap"><img src="/images/location-thumbnail-wallabout.jpg" alt="Reception desk at ODA Wallabout Health Center" /></div>
+          <div className="floatcard" data-float>
+            <span className="floatcard__icon"><Icon name="pin" size={16} /></span>
+            <span><strong>ODA Wallabout Health Center</strong><small>74 Wallabout Street, Brooklyn</small></span>
           </div>
-        ))}
-      </div>
-    </section>
-  )
-}
-
-export function QuickActions() {
-  const items = [
-    { icon: 'user', title: 'Patient Portal', text: 'Request appointments, view results & message your provider.', href: org.portalUrl, ext: true },
-    { icon: 'pin', title: 'Find a Location', text: 'Health centers across Williamsburg + 2 summer sites in the Catskills.', href: '#locations' },
-    { icon: 'shield', title: 'Insurance & Fees', text: 'Most plans accepted. Sliding-scale fees if uninsured.', href: '#insurance' },
-    { icon: 'phone', title: '24-Hour On-Call', text: `After hours? Reach a provider at ${org.phone}.`, href: org.phoneHref },
-  ]
-  return (
-    <section className="quick">
-      <div className="container quick__grid">
-        {items.map((it) => (
-          <a key={it.title} className="quick__item reveal" href={it.href} {...(it.ext ? { target: '_blank', rel: 'noreferrer' } : {})}>
-            <span className="quick__icon"><Icon name={it.icon} size={22} /></span>
-            <span>
-              <strong>{it.title}</strong>
-              <small>{it.text}</small>
-            </span>
-            <Icon name="arrow" size={18} className="quick__arrow" />
-          </a>
-        ))}
-      </div>
-    </section>
-  )
-}
-
-export function About() {
-  return (
-    <section className="section about" id="about">
-      <div className="container about__grid">
-        <div className="reveal">
-          <p className="eyebrow">Centered on your satisfaction</p>
-          <h2>Everyone deserves high-quality health care — wherever they may live.</h2>
-          <p className="lead">{about.lead}</p>
-          {about.body.map((p) => <p key={p.slice(0, 20)}>{p}</p>)}
-          <a className="link-arrow" href={`${org.origin}/about/about-us.html`}>
-            Our story <Icon name="arrow" size={16} />
-          </a>
         </div>
-        <div className="about__aside reveal">
-          <blockquote className="about__quote">
-            <p>{about.history}</p>
-            <footer>Founded by {org.founder} · Affiliated with {org.affiliation}</footer>
-          </blockquote>
-          <div className="pillars">
-            {pillars.map((p) => (
-              <div key={p.title} className="pillar">
-                <Icon name="check" size={18} />
-                <div>
-                  <strong>{p.title}</strong>
-                  <span>{p.text}</span>
-                </div>
-              </div>
-            ))}
+        <div>
+          <h2 data-split>{openLate.title}</h2>
+          <p data-fade>{openLate.text}</p>
+          <ul className="checks" data-stagger>
+            {openLate.points.map((p) => <li key={p}><Icon name="check" size={16} /> {p}</li>)}
+          </ul>
+          <div className="btnrow" data-fade>
+            <a className="btn btn--primary" href={links.wallabout}><Icon name="nav" size={15} /> Get directions</a>
+            <a className="btn btn--outline" href={org.phoneHref}><Icon name="phone" size={15} /> {org.phone}</a>
           </div>
         </div>
       </div>
@@ -126,49 +69,48 @@ export function About() {
 }
 
 export function Services() {
-  const [active, setActive] = useState(serviceGroups[0].id)
-  const group = serviceGroups.find((g) => g.id === active)
+  const [open, setOpen] = useState(null)
   return (
-    <section className="section services" id="services">
+    <section className="section bg-soft services" id="services">
       <div className="container">
-        <div className="section__head reveal">
-          <p className="eyebrow">Our services</p>
-          <h2>Complete care for every member of the family</h2>
-          <p>
-            Over 30 primary and specialty services, coordinated by one care team. Appointments 8am–midnight
-            at Wallabout, and Sunday–Friday 8am–8pm at our other centers — with transportation available.
-          </p>
-        </div>
-
-        <div className="services__layout reveal">
-          <div className="services__tabs" role="tablist" aria-label="Service categories">
-            {serviceGroups.map((g) => (
-              <button
-                key={g.id}
-                role="tab"
-                aria-selected={g.id === active}
-                className={`svc-tab ${g.id === active ? 'is-active' : ''}`}
-                onClick={() => setActive(g.id)}
-              >
-                <span className="svc-tab__icon"><Icon name={g.icon} size={22} /></span>
-                <span>
-                  <strong>{g.title}</strong>
-                  <small>{g.items.length} services</small>
-                </span>
+        <Head title="Our services" text="Comprehensive primary, specialty, dental and behavioral health care, coordinated across one network.">
+          <a className="btn btn--outline btn--sm" href={links.services}>View all services <Icon name="arrow" size={15} /></a>
+        </Head>
+        <div className="svc" data-stagger>
+          {services.map((s, i) => (
+            <article key={s.title} className={`svc__card ${open === i ? 'is-open' : ''}`}>
+              <button className="svc__top" aria-expanded={open === i} onClick={() => setOpen(open === i ? null : i)}>
+                <span className="svc__icon"><Icon name={s.icon} size={20} /></span>
+                <h3>{s.title}</h3>
+                <Icon name="down" size={18} className="svc__chev" />
               </button>
-            ))}
-          </div>
+              <p>{s.text}</p>
+              <div className="svc__more"><div>
+                <ul>{s.items.map((it) => <li key={it}>{it}</li>)}</ul>
+              </div></div>
+              <a className="link link--sm" href={links.services}>Learn more <Icon name="arrow" size={14} /></a>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
 
-          <div className="services__panel" role="tabpanel" key={group.id}>
-            <span className="services__panel-icon"><Icon name={group.icon} size={32} stroke={1.5} /></span>
-            <h3>{group.title}</h3>
-            <p>{group.blurb}</p>
-            <ul className="chips">
-              {group.items.map((i) => <li key={i}>{i}</li>)}
-            </ul>
-            <a className="btn btn--primary" href={`${org.origin}/services/services.html`}>
-              Explore all services <Icon name="arrow" size={18} />
-            </a>
+export function SocialNeeds() {
+  return (
+    <section className="section section--tight">
+      <div className="container">
+        <div className="banner" data-scale>
+          <div className="banner__bg" data-parallax><img src="/images/community.jpg" alt="" /></div>
+          <div className="banner__body">
+            <span className="tag" data-fade>For Medicaid members</span>
+            <h2 data-split>Help with housing, food and other social needs.</h2>
+            <p data-fade>Medicaid members can receive assistance connecting to social needs services. Talk to our care team to get started.</p>
+            <div className="btnrow" data-fade>
+              <a className="btn btn--white btn--sm" href={links.community}>Learn more <Icon name="arrow" size={15} /></a>
+              <a className="btn btn--ghost-light btn--sm" href={org.phoneHref}>Call {org.phone}</a>
+            </div>
           </div>
         </div>
       </div>
@@ -176,23 +118,88 @@ export function Services() {
   )
 }
 
-export function CareBand() {
+export function Steps() {
   return (
-    <section className="careband">
-      <div className="container careband__inner reveal">
-        <div>
-          <p className="careband__kicker">Primary care + Specialty care + Urgent care + 24hr on call</p>
-          <h2>Because we care — when and where you need us.</h2>
-          <p>
-            In addition to services until midnight at our Wallabout location, our providers are available by
-            phone 24 hours a day for illness or injury that needs immediate attention.
-          </p>
+    <section className="section steps-sec" data-steps>
+      <div className="container">
+        <Head title="What to expect" text="New to ODA? Here’s how care works, from your first call to follow-up." />
+        <div className="steps">
+          <div className="steps__track"><span className="steps__fill" /></div>
+          {steps.map((s, i) => (
+            <div key={s.title} className="step">
+              <span className="step__dot" />
+              <span className="step__num">Step {String(i + 1).padStart(2, '0')}</span>
+              <h3>{s.title}</h3>
+              <p>{s.text}</p>
+            </div>
+          ))}
         </div>
-        <div className="careband__actions">
-          <a className="btn btn--accent btn--lg" href={org.phoneHref}>
-            <Icon name="phone" size={18} /> Call {org.phone}
-          </a>
-          <span>After office hours, you’ll reach our on-call provider.</span>
+      </div>
+    </section>
+  )
+}
+
+export function FindProvider() {
+  const brooklyn = locations.filter((l) => l.region === 'brooklyn')
+  return (
+    <section className="section section--flush" id="find-provider">
+      <div className="container">
+        <div className="finder" data-scale>
+          <div className="finder__copy">
+            <h2 data-split>Find a provider</h2>
+            <p data-fade>Search ODA clinicians by specialty, location or language spoken.</p>
+          </div>
+          <form className="finder__form" action={links.team} method="get" data-fade>
+            <label className="field">
+              <span>Specialty</span>
+              <select name="specialty" defaultValue=""><option value="">All specialties</option>{providerSearch.specialties.map((s) => <option key={s}>{s}</option>)}</select>
+              <Icon name="down" size={16} />
+            </label>
+            <label className="field">
+              <span>Location</span>
+              <select name="location" defaultValue=""><option value="">Any ODA center</option>{brooklyn.map((l) => <option key={l.name}>{l.short}</option>)}</select>
+              <Icon name="down" size={16} />
+            </label>
+            <label className="field">
+              <span>Language</span>
+              <select name="language" defaultValue=""><option value="">Any language</option>{providerSearch.languages.map((s) => <option key={s}>{s}</option>)}</select>
+              <Icon name="down" size={16} />
+            </label>
+            <button className="btn btn--primary finder__btn" type="submit"><Icon name="search" size={16} /> Search</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export function MedicalHome() {
+  return (
+    <section className="section medhome">
+      <div className="container medhome__grid">
+        <div>
+          <h2 data-split>{medicalHome.title}</h2>
+          <p data-fade>{medicalHome.text}</p>
+          <div className="minis" data-stagger>
+            {medicalHome.cards.map((c) => (
+              <div key={c.title} className="mini">
+                <Icon name={c.icon} size={18} />
+                <strong>{c.title}</strong>
+                <span>{c.text}</span>
+              </div>
+            ))}
+          </div>
+          <div className="btnrow" data-fade>
+            <a className="btn btn--primary" href={org.portalUrl} {...ext}>Become a patient <Icon name="arrow" size={15} /></a>
+            <a className="btn btn--outline" href={links.team}>Meet our providers</a>
+          </div>
+        </div>
+        <div className="medhome__media" data-reveal-img>
+          <div className="imgwrap"><img src="/images/img4.jpg" alt="ODA pediatrician with a young patient" /></div>
+          <div className="floatcard floatcard--left" data-float>
+            <span className="floatcard__icon"><Icon name="award" size={16} /></span>
+            <span><strong>NCQA Level 3</strong><small>Patient-Centered Medical Home</small></span>
+          </div>
         </div>
       </div>
     </section>
@@ -200,100 +207,117 @@ export function CareBand() {
 }
 
 export function Locations() {
-  const [region, setRegion] = useState('brooklyn')
-  const list = useMemo(() => locations.filter((l) => l.region === region), [region])
-  const featured = list.find((l) => l.featured)
-  const rest = list.filter((l) => !l.featured)
-
+  const list = locations.filter((l) => l.region === 'brooklyn').slice(0, 6)
   return (
-    <section className="section locations" id="locations">
+    <section className="section section--top0 locs" id="locations">
       <div className="container">
-        <div className="section__head section__head--row reveal">
-          <div>
-            <p className="eyebrow">Our locations</p>
-            <h2>Care that’s close to home</h2>
-          </div>
-          <div className="segmented" role="tablist" aria-label="Region">
-            <button role="tab" aria-selected={region === 'brooklyn'} className={region === 'brooklyn' ? 'is-active' : ''} onClick={() => setRegion('brooklyn')}>
-              Brooklyn
-            </button>
-            <button role="tab" aria-selected={region === 'catskills'} className={region === 'catskills' ? 'is-active' : ''} onClick={() => setRegion('catskills')}>
-              Catskills · Summer
-            </button>
-          </div>
-        </div>
-
-        {featured && (
-          <article className="loc-featured reveal">
-            <img src={featured.img} alt={`${featured.name} reception`} />
-            <div className="loc-featured__body">
-              <span className="badge">{featured.tag}</span>
-              <h3>{featured.name}</h3>
-              <LocMeta loc={featured} />
-              <ul className="chips chips--sm">
-                {featured.services.map((s) => <li key={s}>{s}</li>)}
-              </ul>
-              <a className="btn btn--primary" href={featured.href}>Hours & directions <Icon name="arrow" size={18} /></a>
-            </div>
-          </article>
-        )}
-
-        <div className="loc-grid">
-          {rest.map((l) => (
-            <article key={l.name} className="loc-card reveal">
-              <div className="loc-card__img">
-                <img src={l.img} alt={l.name} loading="lazy" className={l.img.includes('placeholder') ? 'is-contain' : ''} />
-                {l.tag && <span className="badge badge--float">{l.tag}</span>}
-              </div>
-              <div className="loc-card__body">
+        <Head title="Our locations" text="Seven health centers in Williamsburg, plus two seasonal sites in the Catskills, open July and August.">
+          <a className="btn btn--outline btn--sm" href={links.map} {...ext}><Icon name="map" size={15} /> Map view</a>
+          <a className="btn btn--primary btn--sm" href={links.locations}>All locations <Icon name="arrow" size={15} /></a>
+        </Head>
+        <div className="locs__grid" data-stagger>
+          {list.map((l) => (
+            <article key={l.name} className="loc">
+              <a className="loc__img" href={l.href}>
+                <img src={l.img} alt={l.name} loading="lazy" />
+                {l.badge && <span className="loc__badge"><i /> {l.badge}</span>}
+              </a>
+              <div className="loc__body">
                 <h3>{l.name}</h3>
-                <LocMeta loc={l} />
-                <p className="loc-card__svc">{l.services.join(' · ')}</p>
-                <a className="link-arrow" href={l.href}>Hours & directions <Icon name="arrow" size={16} /></a>
+                <ul>
+                  <li><Icon name="pin" size={14} /> {l.address}, {l.city}</li>
+                  <li><Icon name="phone" size={14} /> <a href={`tel:${l.phone.replace(/\D/g, '')}`}>{l.phone}</a></li>
+                  <li><Icon name="stethoscope" size={14} /> {l.services}</li>
+                </ul>
+                <div className="loc__foot">
+                  <a className="link link--sm" href={l.href}>Hours & directions <Icon name="arrow" size={14} /></a>
+                  <a className="loc__call" href={`tel:${l.phone.replace(/\D/g, '')}`}>Call</a>
+                </div>
               </div>
             </article>
           ))}
         </div>
+        <a className="btn btn--primary btn--block locs__more" href={links.locations}>View all locations</a>
+      </div>
+    </section>
+  )
+}
 
-        <div className="center reveal">
-          <a className="btn btn--ghost" href={`${org.origin}/locations/locations.html`}>View all locations</a>
+export function Portal() {
+  return (
+    <section className="section section--top0">
+      <div className="container">
+        <div className="portal" data-fade>
+          <div>
+            <h2 data-split>Manage your care online with the Patient Portal.</h2>
+            <p data-fade>View lab results, your medication list and visit summaries, and message your care team securely, any time.</p>
+            <div className="btnrow" data-fade>
+              <a className="btn btn--primary" href={org.portalUrl} {...ext}><Icon name="lock" size={15} /> Sign in to the portal</a>
+              <a className="btn btn--outline btn--white-bg" href={links.portalFaq}>How to enroll</a>
+            </div>
+          </div>
+          <div className="portal__list" data-stagger>
+            {portalFeatures.map((f) => (
+              <a key={f.title} href={org.portalUrl} {...ext} className="portal__row">
+                <span className="portal__icon"><Icon name={f.icon} size={17} /></span>
+                <span><strong>{f.title}</strong><small>{f.text}</small></span>
+                <Icon name="right" size={16} className="portal__chev" />
+              </a>
+            ))}
+          </div>
         </div>
       </div>
     </section>
   )
 }
 
-function LocMeta({ loc }) {
+export function Insurance() {
+  const [open, setOpen] = useState(false)
   return (
-    <ul className="loc-meta">
-      <li><Icon name="pin" size={16} /> {loc.address}, {loc.city}</li>
-      <li><Icon name="phone" size={16} /> <a href={`tel:${loc.phone.replace(/\D/g, '')}`}>{loc.phone}</a> <span className="muted">· Fax {loc.fax}</span></li>
-      <li><Icon name="clock" size={16} /> {loc.hours}</li>
-    </ul>
+    <section className="section section--top0 insurance" id="insurance">
+      <div className="container ins__grid">
+        <div>
+          <h2 data-split>Insurance and payment</h2>
+          <p data-fade>ODA accepts most major health insurance, including Qualified Health Plans, Medicare and Medicaid. If you do not have insurance, we offer sliding-scale fees based on your income and family size.</p>
+          <p className="small muted" data-fade>Need help enrolling? Call an Insurance Navigator at <a href="tel:+17182604600,1018">{org.navigatorPhone}</a>.</p>
+          <a className="link" href={links.insurance} data-fade>Insurance information <Icon name="arrow" size={16} /></a>
+        </div>
+        <div className="ins__table" data-stagger>
+          {insuranceRows.map((r) => (
+            <div key={r.label} className={`ins__row ${r.plans ? 'has-plans' : ''} ${r.plans && open ? 'is-open' : ''}`}>
+              {r.plans ? (
+                <button className="ins__line" aria-expanded={open} onClick={() => setOpen(!open)}>
+                  <Icon name="check" size={16} /> <strong>{r.label}</strong>
+                  <span>{r.value} <Icon name="down" size={14} className="ins__chev" /></span>
+                </button>
+              ) : (
+                <div className="ins__line">
+                  <Icon name="check" size={16} /> <strong>{r.label}</strong><span>{r.value}</span>
+                </div>
+              )}
+              {r.plans && (
+                <div className="ins__plans"><div><ul>{r.plans.map((p) => <li key={p}>{p}</li>)}</ul></div></div>
+              )}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
   )
 }
 
-export function Recognition() {
+export function Quality() {
   return (
-    <section className="section recognition">
+    <section className="section bg-soft">
       <div className="container">
-        <div className="section__head reveal">
-          <p className="eyebrow">Quality you can trust</p>
-          <h2>Nationally recognized, community rooted</h2>
-          <p>
-            Quality indicators — chronic disease management, care coordination and patient satisfaction —
-            are reviewed quarterly by ODA leadership to keep improving your care.
-          </p>
-        </div>
-        <div className="rec-grid">
-          {recognitions.map((r) => (
-            <a key={r.title} className="rec-card reveal" href={r.href} target="_blank" rel="noreferrer">
-              <div className="rec-card__logo">
-                {r.img ? <img src={r.img} alt="" /> : <Icon name="heart" size={34} stroke={1.5} />}
-              </div>
-              <strong>{r.title}</strong>
-              <span>{r.text}</span>
-              <em className="link-arrow">Learn more <Icon name="arrow" size={16} /></em>
+        <Head title="Quality you can trust" text="Recognized for coordinated, patient-centered care." />
+        <div className="qual" data-stagger>
+          {quality.map((q) => (
+            <a key={q.title} className="qual__card" href={q.href} {...ext}>
+              <span className="qual__icon"><Icon name={q.icon} size={20} /></span>
+              <strong>{q.title}</strong>
+              <span>{q.text}</span>
+              <em className="link link--sm">{q.cta} <Icon name="arrow" size={14} /></em>
             </a>
           ))}
         </div>
@@ -302,55 +326,17 @@ export function Recognition() {
   )
 }
 
-export function Insurance() {
+export function Careers() {
   return (
-    <section className="section insurance" id="insurance">
-      <div className="container insurance__grid">
-        <div className="reveal">
-          <p className="eyebrow">Insurance & affordability</p>
-          <h2>No patient is denied care due to inability to pay.</h2>
-          <p>
-            We accept most major health insurance, including Qualified Health Plans, Medicare and Medicaid.
-            No insurance? We offer sliding-scale fees based on income and family size — and our Insurance
-            Navigators can help you enroll in government programs or the NY State Health Exchange.
-          </p>
-          <div className="navigator">
-            <Icon name="phone" size={20} />
-            <div>
-              <small>Talk to an Insurance Navigator</small>
-              <a href="tel:+17182604600,1018">{org.navigatorPhone}</a>
-            </div>
+    <section className="section section--tight careers-sec">
+      <div className="container">
+        <div className="careers" data-scale>
+          <div className="careers__body">
+            <h2 data-split>Build your career in community health.</h2>
+            <p data-fade>Join the clinicians, nurses and support staff who have cared for Brooklyn families for over forty years.</p>
+            <a className="btn btn--white btn--sm" href={links.careers} data-fade>See open positions <Icon name="arrow" size={15} /></a>
           </div>
-          <p className="muted small">Please call to verify your coverage, as insurance requirements are subject to change.</p>
-        </div>
-        <div className="ins-lists reveal">
-          <div>
-            <h3>Medicare, Medicaid & Managed Care</h3>
-            <ul className="chips chips--outline">{insurance.public.map((i) => <li key={i}>{i}</li>)}</ul>
-          </div>
-          <div>
-            <h3>Commercial plans</h3>
-            <ul className="chips chips--outline">{insurance.commercial.map((i) => <li key={i}>{i}</li>)}</ul>
-          </div>
-          <a className="link-arrow" href={`${org.origin}/about/insurance.html`}>Full insurance details <Icon name="arrow" size={16} /></a>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-export function PortalCTA() {
-  return (
-    <section className="portal">
-      <div className="container portal__inner reveal">
-        <img src="/images/oda-logo-lg.png" alt="" className="portal__mark" aria-hidden="true" />
-        <div>
-          <h2>Your health, one login away.</h2>
-          <p>Use the ODA Patient Portal to manage appointments, view your records and stay connected with your care team.</p>
-        </div>
-        <div className="portal__actions">
-          <a className="btn btn--accent btn--lg" href={org.portalUrl} target="_blank" rel="noreferrer">Open Patient Portal</a>
-          <a className="btn btn--outline-light" href={`${org.origin}/about/patient-portal-faqs.html`}>Portal FAQs</a>
+          <div className="careers__img" data-parallax><img src="/images/careers.jpg" alt="ODA clinical team" /></div>
         </div>
       </div>
     </section>
