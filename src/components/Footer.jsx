@@ -9,7 +9,7 @@ const contacts = [
 ]
 
 export default function Footer() {
-  const brooklyn = locations.filter((l) => l.region === 'brooklyn')
+  const brooklyn = locations.filter((l) => l.region === 'brooklyn').slice(0, 7)
   return (
     <footer className="footer">
       <div className="container">

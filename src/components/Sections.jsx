@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import {
-  org, links, intro, stats, openLate, services, steps, providerSearch, medicalHome, locations,
+  org, links, intro, stats, openLate, services, steps, medicalHome,
   portalFeatures, insuranceRows, quality,
 } from '../data/site'
 import Icon from './Icon'
@@ -139,40 +139,6 @@ export function Steps() {
   )
 }
 
-export function FindProvider() {
-  const brooklyn = locations.filter((l) => l.region === 'brooklyn')
-  return (
-    <section className="section section--flush" id="find-provider">
-      <div className="container">
-        <div className="finder" data-scale>
-          <div className="finder__copy">
-            <h2 data-split>Find a provider</h2>
-            <p data-fade>Search ODA clinicians by specialty, location or language spoken.</p>
-          </div>
-          <form className="finder__form" action={links.team} method="get" data-fade>
-            <label className="field">
-              <span>Specialty</span>
-              <select name="specialty" defaultValue=""><option value="">All specialties</option>{providerSearch.specialties.map((s) => <option key={s}>{s}</option>)}</select>
-              <Icon name="down" size={16} />
-            </label>
-            <label className="field">
-              <span>Location</span>
-              <select name="location" defaultValue=""><option value="">Any ODA center</option>{brooklyn.map((l) => <option key={l.name}>{l.short}</option>)}</select>
-              <Icon name="down" size={16} />
-            </label>
-            <label className="field">
-              <span>Language</span>
-              <select name="language" defaultValue=""><option value="">Any language</option>{providerSearch.languages.map((s) => <option key={s}>{s}</option>)}</select>
-              <Icon name="down" size={16} />
-            </label>
-            <button className="btn btn--primary finder__btn" type="submit"><Icon name="search" size={16} /> Search</button>
-          </form>
-        </div>
-      </div>
-    </section>
-  )
-}
-
 export function MedicalHome() {
   return (
     <section className="section medhome">
@@ -201,43 +167,6 @@ export function MedicalHome() {
             <span><strong>NCQA Level 3</strong><small>Patient-Centered Medical Home</small></span>
           </div>
         </div>
-      </div>
-    </section>
-  )
-}
-
-export function Locations() {
-  const list = locations.filter((l) => l.region === 'brooklyn').slice(0, 6)
-  return (
-    <section className="section section--top0 locs" id="locations">
-      <div className="container">
-        <Head title="Our locations" text="Seven health centers in Williamsburg, plus two seasonal sites in the Catskills, open July and August.">
-          <a className="btn btn--outline btn--sm" href={links.map} {...ext}><Icon name="map" size={15} /> Map view</a>
-          <a className="btn btn--primary btn--sm" href={links.locations}>All locations <Icon name="arrow" size={15} /></a>
-        </Head>
-        <div className="locs__grid" data-stagger>
-          {list.map((l) => (
-            <article key={l.name} className="loc">
-              <a className="loc__img" href={l.href}>
-                <img src={l.img} alt={l.name} loading="lazy" />
-                {l.badge && <span className="loc__badge"><i /> {l.badge}</span>}
-              </a>
-              <div className="loc__body">
-                <h3>{l.name}</h3>
-                <ul>
-                  <li><Icon name="pin" size={14} /> {l.address}, {l.city}</li>
-                  <li><Icon name="phone" size={14} /> <a href={`tel:${l.phone.replace(/\D/g, '')}`}>{l.phone}</a></li>
-                  <li><Icon name="stethoscope" size={14} /> {l.services}</li>
-                </ul>
-                <div className="loc__foot">
-                  <a className="link link--sm" href={l.href}>Hours & directions <Icon name="arrow" size={14} /></a>
-                  <a className="loc__call" href={`tel:${l.phone.replace(/\D/g, '')}`}>Call</a>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-        <a className="btn btn--primary btn--block locs__more" href={links.locations}>View all locations</a>
       </div>
     </section>
   )

@@ -1,9 +1,10 @@
 import { useLayoutEffect, useRef } from 'react'
 import Header from './components/Header'
 import Hero from './components/Hero'
+import CareFinder from './components/CareFinder'
 import Footer from './components/Footer'
 import {
-  Intro, OpenLate, Services, SocialNeeds, Steps, FindProvider, MedicalHome, Locations, Portal, Insurance, Quality, Careers,
+  Intro, OpenLate, Services, SocialNeeds, Steps, MedicalHome, Portal, Insurance, Quality, Careers,
 } from './components/Sections'
 import { initScrollAnimations } from './lib/animations'
 
@@ -21,9 +22,8 @@ export default function App() {
         <Services />
         <SocialNeeds />
         <Steps />
-        <FindProvider />
+        <CareFinder />
         <MedicalHome />
-        <Locations />
         <Portal />
         <Insurance />
         <Quality />

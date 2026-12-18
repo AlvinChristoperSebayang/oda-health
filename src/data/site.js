@@ -103,7 +103,7 @@ export const heroSlides = [
 export const quickActions = [
   { icon: 'calendar', title: 'Book an appointment', text: 'Request a visit online', href: PORTAL, ext: true },
   { icon: 'user', title: 'Find a provider', text: 'Search our care team', href: '#find-provider' },
-  { icon: 'pin', title: 'Find a location', text: '7 centers in Brooklyn', href: '#locations' },
+  { icon: 'pin', title: 'Find a location', text: '10 sites in Brooklyn', href: '#locations' },
   { icon: 'clock', title: 'Urgent care', text: 'Until midnight at Wallabout', href: '#open-late' },
   { icon: 'lock', title: 'Patient Portal', text: 'Results, refills, messages', href: PORTAL, ext: true },
 ]
@@ -115,7 +115,7 @@ export const intro = {
 
 export const stats = [
   { value: 40, suffix: '+', label: 'Years of community care' },
-  { value: 7, suffix: '', label: 'Health centers in Brooklyn' },
+  { value: 10, suffix: '', label: 'Sites across Brooklyn' },
   { value: 365, suffix: '', label: 'Days a year, 7 days a week' },
   { value: 24, suffix: 'h', label: 'On-call provider access' },
 ]
@@ -143,15 +143,10 @@ export const services = [
 
 export const steps = [
   { title: 'Call or request a visit', text: 'Reach us at (718) 260-4600 or request an appointment through the Patient Portal.' },
-  { title: 'Visit an ODA center', text: 'Seven Brooklyn health centers, with services 7 days a week and transportation available.' },
+  { title: 'Visit an ODA center', text: 'Ten Brooklyn sites, with services 7 days a week and transportation available.' },
   { title: 'Receive coordinated care', text: 'Your primary provider coordinates referrals, testing, prescriptions and follow-up.' },
   { title: 'Stay connected', text: 'View results and message your provider in the Patient Portal — plus 24-hour on-call access.' },
 ]
-
-export const providerSearch = {
-  specialties: ['Primary Care', 'Pediatrics', 'Internal Medicine', 'Family Medicine', 'OB/GYN', 'Cardiology', 'Dermatology', 'Endocrinology', 'Gastroenterology', 'Ophthalmology', 'Optometry', 'Dentistry', 'Physical Therapy', 'Speech Language Pathology', 'Psychiatry'],
-  languages: ['English', 'Español', 'Yiddish'],
-}
 
 export const medicalHome = {
   title: 'A medical home for your whole family.',
@@ -159,22 +154,102 @@ export const medicalHome = {
   cards: [
     { icon: 'users', title: 'One care team', text: 'Your providers share one plan of care.' },
     { icon: 'smile', title: 'Every age', text: 'From newborns to grandparents.' },
-    { icon: 'home', title: 'Close to home', text: 'Seven centers in Williamsburg.' },
+    { icon: 'home', title: 'Close to home', text: 'Ten sites across Brooklyn.' },
   ],
 }
 
-const DEFAULT_HOURS = 'Sun–Fri · 8AM–8PM'
+// Weekly hours from each center's page on odahealth.org (school-year schedule).
+// Index 0 = Sunday … 6 = Saturday. Each day is [open, close] in 24h decimal hours, or null when closed.
+const h = (sun, weekday, fri, sat = null) => [sun, weekday, weekday, weekday, weekday, fri, sat]
+
+// Service categories used by the care finder filter.
+export const serviceFilters = [
+  { id: 'primary', label: 'Primary care' },
+  { id: 'pediatrics', label: 'Pediatrics' },
+  { id: 'urgent', label: 'Urgent care' },
+  { id: 'specialty', label: 'Specialty care' },
+  { id: 'womens', label: 'Women’s health / OB-GYN' },
+  { id: 'dental', label: 'Dental' },
+  { id: 'vision', label: 'Vision & eye care' },
+  { id: 'rehab', label: 'Rehabilitation & therapy' },
+  { id: 'behavioral', label: 'Social work' },
+  { id: 'xray', label: 'X-ray' },
+]
+
+export const areaFilters = [
+  { id: 'williamsburg', label: 'Williamsburg & Bed-Stuy' },
+  { id: 'crown-heights', label: 'Crown Heights' },
+  { id: 'catskills', label: 'Catskills (July & August)' },
+]
+
+export const timeFilters = [
+  { id: 'now', label: 'Open now' },
+  { id: 'evening', label: 'Open after 7 PM' },
+  { id: 'sunday', label: 'Open on Sundays' },
+  { id: 'midnight', label: 'Open until midnight' },
+]
 
 export const locations = [
-  { name: 'ODA Wallabout Health Center', short: 'Wallabout Health Center', address: '74 Wallabout Street', city: 'Brooklyn, NY 11249', phone: '(718) 260-4600', hours: 'Daily · until Midnight', services: 'Primary · Specialty · Urgent care', img: '/images/location-thumbnail-wallabout.jpg', href: links.wallabout, badge: 'Open until midnight', region: 'brooklyn' },
-  { name: 'Park Avenue Health Care Center', short: 'Park Avenue Health Care Center', address: '517 Park Avenue', city: 'Brooklyn, NY 11205', phone: '(718) 260-4640', hours: DEFAULT_HOURS, services: 'Primary · Specialty · Urgent care', img: '/images/location-thumbnail-park.jpg', href: `${ORIGIN}/locations/park-avenue.html`, region: 'brooklyn' },
-  { name: 'ODA Quality Health Center', short: 'Quality Health Center', address: '432 Bedford Avenue', city: 'Brooklyn, NY 11249', phone: '(718) 387-2408', hours: DEFAULT_HOURS, services: 'Primary · Specialty · Urgent care', img: '/images/location-thumbnail-quality.jpg', href: `${ORIGIN}/locations/quality-health-center.html`, region: 'brooklyn' },
-  { name: 'ODA Dental Center', short: 'Dental Center', address: '58 Rutledge Street', city: 'Brooklyn, NY 11249', phone: '(718) 260-4620', hours: DEFAULT_HOURS, services: 'Adult · Pediatric · Endodontics', img: '/images/location-thumbnail-dental.jpg', href: `${ORIGIN}/locations/dental-center.html`, region: 'brooklyn' },
-  { name: 'ODA Vision Center', short: 'Vision Center', address: '18 Heyward Street', city: 'Brooklyn, NY 11249', phone: '(718) 260-4660', hours: DEFAULT_HOURS, services: 'Ophthalmology · Optometry', img: '/images/location-thumbnail-vision.jpg', href: `${ORIGIN}/locations/vision-center.html`, region: 'brooklyn' },
-  { name: 'ODA Rehabilitation', short: 'Rehabilitation', address: '14 Heyward Street', city: 'Brooklyn, NY 11249', phone: '(718) 260-4660', hours: DEFAULT_HOURS, services: 'Physical · Occupational · Speech', img: '/images/location-thumbnail-heyward.jpg', href: `${ORIGIN}/locations/heyward-street.html`, region: 'brooklyn' },
-  { name: 'ODA Women’s Center', short: 'Women’s Center', address: '58 Walton Street', city: 'Brooklyn, NY 11206', phone: '(718) 260-4650', hours: DEFAULT_HOURS, services: 'OB/GYN · Maternal Fetal Medicine', img: '/images/location-thumbnail-placeholder.jpg', href: `${ORIGIN}/locations/womens-center-walton-st.html`, region: 'brooklyn' },
-  { name: 'Woodridge Pediatric Services', short: 'Woodridge (July & August)', address: '6 Dairyland Road', city: 'Woodridge, NY 12789', phone: '(845) 434-2060', hours: 'July & August only', services: 'Pediatrics', img: '/images/location-thumbnail-woodridge.jpg', href: `${ORIGIN}/locations/woodridge.html`, region: 'catskills' },
-  { name: 'ODA at Monticello', short: 'Monticello (July & August)', address: '60 Jefferson Street', city: 'Monticello, NY 12701', phone: '(845) 794-5090', hours: 'July & August only', services: 'Primary care', img: '/images/location-thumbnail-monticello.jpg', href: `${ORIGIN}/locations/monticello.html`, region: 'catskills' },
+  { id: 'wallabout', name: 'ODA Wallabout Health Center', short: 'Wallabout Health Center', address: '74 Wallabout Street', city: 'Brooklyn, NY 11249', phone: '(718) 260-4600', lat: 40.699061, lng: -73.960695, area: 'williamsburg', region: 'brooklyn',
+    cats: ['primary', 'pediatrics', 'urgent', 'specialty', 'xray'], services: 'Primary · Specialty · Urgent care · X-ray',
+    clinical: ['Pediatrics', 'Internal Medicine', 'Family Medicine', 'Urgent Care', 'Allergy/Immunology', 'Endocrinology', 'Cardiology', 'Dermatology', 'Podiatry', 'Gastroenterology', 'Nutrition', 'X-Rays'],
+    week: [[9, 24], [8, 24], [8, 24], [8, 24], [8, 24], [8, 24], [10, 24]], hours: 'Daily · until Midnight', badge: 'Open until midnight',
+    img: '/images/location-thumbnail-wallabout.jpg', href: links.wallabout },
+  { id: 'park', name: 'Park Avenue Health Care Center', short: 'Park Avenue', address: '517 Park Avenue', city: 'Brooklyn, NY 11205', phone: '(718) 260-4640', lat: 40.696957, lng: -73.955814, area: 'williamsburg', region: 'brooklyn',
+    cats: ['primary', 'pediatrics', 'urgent', 'specialty'], services: 'Primary · Specialty · Urgent care',
+    clinical: ['Pediatrics', 'Internal Medicine', 'Family Medicine', 'Gastroenterology', 'Wound Care', 'Nutrition'],
+    week: h([9, 17.5], [9, 18.5], [9, 17.5]), hours: 'Sun–Fri · from 9AM',
+    img: '/images/location-thumbnail-park.jpg', href: `${ORIGIN}/locations/park-avenue.html` },
+  { id: 'quality', name: 'ODA Quality Health Center', short: 'Quality Health Center', address: '432 Bedford Avenue', city: 'Brooklyn, NY 11249', phone: '(718) 387-2408', lat: 40.709107, lng: -73.964386, area: 'williamsburg', region: 'brooklyn',
+    cats: ['primary', 'pediatrics', 'urgent', 'specialty'], services: 'Primary · Specialty · Urgent care',
+    clinical: ['Pediatrics', 'Internal Medicine', 'Nutrition', 'Podiatry', 'Urgent Care'],
+    week: h([9, 18], [9, 21], [9, 20]), hours: 'Sun–Fri · Mon–Thu until 9PM',
+    img: '/images/location-thumbnail-quality.jpg', href: `${ORIGIN}/locations/quality-health-center.html` },
+  { id: 'dental', name: 'ODA Dental Center', short: 'Dental Center', address: '58 Rutledge Street', city: 'Brooklyn, NY 11249', phone: '(718) 260-4620', lat: 40.700317, lng: -73.959576, area: 'williamsburg', region: 'brooklyn',
+    cats: ['dental'], services: 'Adult · Pediatric · Endodontics',
+    clinical: ['Adult Dentistry', 'Pediatric Dentistry', 'Endodontics'],
+    week: h([9, 18], [9, 19], [9, 14]), hours: 'Sun–Fri · from 9AM',
+    img: '/images/location-thumbnail-dental.jpg', href: `${ORIGIN}/locations/dental-center.html` },
+  { id: 'vision', name: 'ODA Vision Center', short: 'Vision Center', address: '18 Heyward Street', city: 'Brooklyn, NY 11249', phone: '(718) 260-4660', lat: 40.699838, lng: -73.958559, area: 'williamsburg', region: 'brooklyn',
+    cats: ['vision'], services: 'Ophthalmology · Optometry',
+    clinical: ['Adult & Pediatric Ophthalmology', 'Optometry', 'Behavioral Optometry', 'Vision Therapy'],
+    week: h([10, 17], [9, 17], [9, 12.5]), hours: 'Sun–Fri · from 9AM',
+    img: '/images/location-thumbnail-vision.jpg', href: `${ORIGIN}/locations/vision-center.html` },
+  { id: 'rehab', name: 'ODA Rehabilitation', short: 'Rehabilitation', address: '14 Heyward Street', city: 'Brooklyn, NY 11249', phone: '(718) 260-4660', lat: 40.699788, lng: -73.958837, area: 'williamsburg', region: 'brooklyn',
+    cats: ['rehab', 'behavioral'], services: 'Physical · Occupational · Speech',
+    clinical: ['Physical Therapy', 'Occupational Therapy', 'Speech Therapy', 'Pelvic Floor Therapy', 'Social Work'],
+    week: h([8, 17], [8, 19.5], [8, 12.5]), hours: 'Sun–Fri · from 8AM',
+    img: '/images/location-thumbnail-heyward.jpg', href: `${ORIGIN}/locations/heyward-street.html` },
+  { id: 'womens', name: 'ODA Women’s Center', short: 'Women’s Center', address: '58 Walton Street', city: 'Brooklyn, NY 11206', phone: '(718) 260-4650', lat: 40.701393, lng: -73.950394, area: 'williamsburg', region: 'brooklyn',
+    cats: ['womens'], services: 'OB/GYN · Maternal Fetal Medicine',
+    clinical: ['OB/GYN', 'Maternal Fetal Medicine'],
+    week: h(null, [9, 19], [9, 13]), hours: 'Mon–Fri · from 9AM',
+    img: '/images/location-thumbnail-placeholder.jpg', href: `${ORIGIN}/locations/womens-center-walton-st.html` },
+  { id: 'east', name: 'ODA East', short: 'ODA East', address: '251 Wallabout Street', city: 'Brooklyn, NY 11206', phone: '(718) 260-4690', lat: 40.700478, lng: -73.951221, area: 'williamsburg', region: 'brooklyn',
+    cats: ['primary', 'pediatrics', 'specialty', 'vision'], services: 'Primary · Dermatology · Podiatry · Optometry',
+    clinical: ['Internal Medicine', 'Pediatrics', 'Family Medicine', 'Dermatology', 'Podiatry', 'Optometry'],
+    week: null, hours: 'Call for hours',
+    img: '/images/location-thumbnail-placeholder.jpg', href: links.locations },
+  { id: 'therapy', name: 'ODA Therapy', short: 'ODA Therapy', address: '347 Flushing Avenue', city: 'Brooklyn, NY 11205', phone: '(718) 260-4600', lat: 40.698355, lng: -73.961393, area: 'williamsburg', region: 'brooklyn',
+    cats: ['rehab', 'behavioral'], services: 'Physical · Occupational · Speech',
+    clinical: ['Speech Therapy', 'Occupational Therapy', 'Physical Therapy', 'Social Work'],
+    week: null, hours: 'Call for hours',
+    img: '/images/location-thumbnail-placeholder.jpg', href: links.locations },
+  { id: 'crown-heights', name: 'ODA Crown Heights', short: 'Crown Heights', address: '779 East New York Avenue', city: 'Brooklyn, NY 11203', phone: '(718) 260-4670', lat: 40.662688, lng: -73.936693, area: 'crown-heights', region: 'brooklyn',
+    cats: ['pediatrics', 'specialty'], services: 'Pediatrics · Podiatry',
+    clinical: ['Pediatrics', 'Podiatry'],
+    week: null, hours: 'Call for hours',
+    img: '/images/location-thumbnail-crown-heights.jpg', href: links.locations },
+  { id: 'woodridge', name: 'ODA Woodridge Pediatric Services', short: 'Woodridge (July & August)', address: '6 Dairyland Road', city: 'Woodridge, NY 12789', phone: '(845) 434-2060', lat: 41.709779, lng: -74.571392, area: 'catskills', region: 'catskills', seasonal: true,
+    cats: ['primary', 'pediatrics', 'urgent', 'specialty'], services: 'Pediatrics · Internal Medicine · Urgent care',
+    clinical: ['Pediatrics', 'Internal Medicine', 'Podiatry', 'Urgent Care'],
+    week: h([10, 17.5], [10, 17.5], [10, 13.5]), hours: 'July & August only',
+    img: '/images/location-thumbnail-woodridge.jpg', href: `${ORIGIN}/locations/woodridge.html` },
+  { id: 'monticello', name: 'ODA at Monticello', short: 'Monticello (July & August)', address: '60 Jefferson Street', city: 'Monticello, NY 12701', phone: '(845) 794-5090', lat: 41.659918, lng: -74.695855, area: 'catskills', region: 'catskills', seasonal: true,
+    cats: ['primary', 'pediatrics', 'urgent', 'specialty', 'womens'], services: 'Pediatrics · OB/GYN · Urgent care',
+    clinical: ['Pediatrics', 'Internal Medicine', 'Podiatry', 'OB/GYN', 'Urgent Care'],
+    week: h([10, 18.5], [10, 18.5], [10, 17.5]), hours: 'July & August only',
+    img: '/images/location-thumbnail-monticello.jpg', href: `${ORIGIN}/locations/monticello.html` },
 ]
 
 export const portalFeatures = [
