@@ -86,7 +86,7 @@ export function Services() {
               </button>
               <p>{s.text}</p>
               <div className="svc__more"><div>
-                <ul>{s.items.map((it) => <li key={it}>{it}</li>)}</ul>
+                <ul>{s.items.map((it) => <li key={it}><Icon name="check" size={13} />{it}</li>)}</ul>
               </div></div>
               <a className="link link--sm" href={links.services}>Learn more <Icon name="arrow" size={14} /></a>
             </article>
