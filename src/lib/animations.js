@@ -127,8 +127,8 @@ export function initScrollAnimations(root) {
         const contacts = document.querySelector('.contacts')
         if (contacts) {
           gsap.from(contacts.children, {
-            y: 60, rotateX: desktop ? -12 : 0, autoAlpha: 0, duration: 1, ease: 'power3.out', stagger: 0.1,
-            transformPerspective: 800,
+            y: 40, autoAlpha: 0, duration: 0.9, ease: 'power3.out', stagger: 0.1,
+            clearProps: 'transform,opacity,visibility',
             scrollTrigger: { trigger: contacts, start: 'top 90%', once: true },
           })
         }

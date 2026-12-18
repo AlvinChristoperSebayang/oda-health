@@ -16,11 +16,13 @@ export default function Footer() {
         <div className="contacts">
           {contacts.map((c, i) => (
             <a key={c.title} className={`contact ${i === 0 ? 'contact--primary' : ''}`} href={c.href} {...(c.ext ? { target: '_blank', rel: 'noreferrer' } : {})}>
-              <span className="contact__icon"><Icon name={c.icon} size={18} /></span>
-              <Icon name="arrowUp" size={16} className="contact__arrow" />
-              <small>{c.kicker}</small>
-              <strong>{c.title}</strong>
-              <span>{c.text}</span>
+              <span className="contact__icon"><Icon name={c.icon} size={20} /></span>
+              <span className="contact__body">
+                <small>{c.kicker}</small>
+                <strong>{c.title}</strong>
+                <span>{c.text}</span>
+              </span>
+              <span className="contact__arrow"><Icon name="arrowUp" size={16} /></span>
             </a>
           ))}
         </div>
