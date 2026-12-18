@@ -10,7 +10,6 @@ export default function Hero() {
   const root = useRef(null)
   const bar = useRef(null)
   const first = useRef(true)
-  const slide = heroSlides[index]
 
   const go = (dir) => setIndex((i) => (i + dir + heroSlides.length) % heroSlides.length)
 
@@ -34,10 +33,10 @@ export default function Hero() {
 
     const ctx = gsap.context(() => {
       if (!reduce) {
-        const split = SplitText.create('.hero__title', { type: 'lines', mask: 'lines', linesClass: 'line' })
+        const split = SplitText.create('.hero__slide.is-active .hero__title', { type: 'lines', mask: 'lines', linesClass: 'line' })
         const tl = gsap.timeline({ delay: first.current ? 0.2 : 0.15 })
         tl.from(split.lines, { yPercent: 105, duration: 1, ease: 'expo.out', stagger: 0.1 })
-          .from('.hero__text', { y: 20, autoAlpha: 0, duration: 0.8, ease: 'power3.out' }, '-=0.7')
+          .from('.hero__slide.is-active .hero__text', { y: 20, autoAlpha: 0, duration: 0.8, ease: 'power3.out' }, '-=0.7')
         if (first.current) {
           tl.from('.hero__btns > *', { y: 20, autoAlpha: 0, stagger: 0.08, duration: 0.7, ease: 'power3.out' }, '-=0.55')
             .from('.hero__controls', { autoAlpha: 0, duration: 0.6 }, '-=0.4')
@@ -83,8 +82,15 @@ export default function Hero() {
         <div className="hero__shade" aria-hidden="true" />
 
         <div className="container hero__content">
-          <h1 className="hero__title" key={`t${index}`}>{slide.title}</h1>
-          <p className="hero__text" key={`p${index}`}>{slide.text}</p>
+          {/* All slides share one grid cell, so the hero keeps the height of the tallest slide. */}
+          <div className="hero__copy">
+            {heroSlides.map((s, i) => (
+              <div key={s.title} className={`hero__slide ${i === index ? 'is-active' : ''}`} aria-hidden={i !== index}>
+                {i === 0 ? <h1 className="hero__title">{s.title}</h1> : <h2 className="hero__title">{s.title}</h2>}
+                <p className="hero__text">{s.text}</p>
+              </div>
+            ))}
+          </div>
           <div className="hero__btns">
             <a className="btn btn--white" href={org.portalUrl} target="_blank" rel="noreferrer">Book an appointment <Icon name="arrow" size={16} /></a>
             <a className="btn btn--ghost-light" href="#locations">Find a location</a>
