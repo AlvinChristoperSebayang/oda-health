@@ -87,14 +87,14 @@ export const heroSlides = [
     text: 'Primary, specialty, dental and behavioral health care for Williamsburg, Brooklyn. A not-for-profit health center, open to everyone regardless of ability to pay.',
   },
   {
-    img: '/images/community.jpg',
-    pos: '60% 50%',
+    img: '/images/hero-care.jpg',
+    pos: '70% 35%',
     title: 'When it can’t wait, we’re open until midnight.',
     text: 'ODA Wallabout sees patients 7 days a week, 365 days a year — and our providers are on call by phone 24 hours a day.',
   },
   {
-    img: '/images/careers.jpg',
-    pos: '80% 30%',
+    img: '/images/hero-family.jpg',
+    pos: '70% 55%',
     title: 'Everyone deserves high-quality health care.',
     text: 'Most insurance accepted, including Medicare and Medicaid — with sliding-scale fees based on income and family size.',
   },
